@@ -1,346 +1,693 @@
 <!DOCTYPE html>
-<html lang="gu">
+
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>ગુજરાતી વેપારી — Telegram</title>
+<link rel="dns-prefetch" href="https://t.me">
 
-  <title>Gujrati Trader - Free Telegram Channel</title>
+<style>
+:root{
+  --bg:#F4F6F5;
+  --card:#FFFFFF;
+  --line:#E7EAE8;
+  --ink:#14181C;
+  --ink-dim:#6B7280;
+  --ink-faint:#9AA1A9;
+  --brand:#0B7F58;
+  --brand-soft:#E4F4EC;
+  --tg-blue:#2AABEE;
+  --tg-blue-dark:#1E96D6;
+  --bubble:#F0F4F2;
+}
 
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
+*{
+  box-sizing:border-box;
+}
+
+html,
+body{
+  margin:0;
+  padding:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  -webkit-tap-highlight-color:transparent;
+}
+
+body{
+  display:flex;
+  justify-content:center;
+  min-height:100vh;
+  padding:20px 14px 32px;
+  background:
+    radial-gradient(
+      120% 60% at 50% 0%,
+      #E9F6EF 0%,
+      var(--bg) 60%
+    );
+}
+
+.page{
+  width:100%;
+  max-width:400px;
+}
+
+/* TOP BAR */
+
+.appbar{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:4px 6px 12px;
+  color:var(--ink-faint);
+  font-size:13px;
+  font-weight:600;
+  text-align:center;
+}
+
+/* MAIN CARD */
+
+.card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:22px;
+  padding:28px 20px 22px;
+  box-shadow:
+    0 1px 2px rgba(20,24,28,.05),
+    0 16px 32px rgba(20,24,28,.07);
+  opacity:0;
+  transform:translateY(10px);
+  animation:rise .5s ease forwards;
+}
+
+@keyframes rise{
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+@media(prefers-reduced-motion:reduce){
+  .card{
+    opacity:1;
+    transform:none;
+    animation:none;
+  }
+}
+
+/* AVATAR */
+
+.avatar-wrap{
+  display:flex;
+  justify-content:center;
+}
+
+.avatar{
+  width:88px;
+  height:88px;
+  border-radius:50%;
+  overflow:hidden;
+  padding:3px;
+  background:linear-gradient(
+    135deg,
+    var(--brand),
+    var(--tg-blue)
+  );
+}
+
+.avatar-inner{
+  width:100%;
+  height:100%;
+  border-radius:50%;
+  overflow:hidden;
+  border:3px solid #fff;
+}
+
+.avatar img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+
+/* NAME */
+
+.name-row{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin-top:15px;
+  text-align:center;
+}
+
+.name-row h1{
+  font-size:17px;
+  font-weight:800;
+  margin:0;
+  text-align:center;
+  line-height:1.35;
+  letter-spacing:-.01em;
+}
+
+/* BADGES */
+
+.badge-row{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:6px;
+  margin-top:8px;
+  flex-wrap:wrap;
+  text-align:center;
+}
+
+.badge{
+  font-size:11px;
+  font-weight:600;
+  padding:4px 10px;
+  border-radius:999px;
+  background:var(--brand-soft);
+  color:var(--brand);
+  text-align:center;
+}
+
+.badge.alt{
+  background:var(--bubble);
+  color:var(--ink-dim);
+}
+
+/* DESCRIPTION */
+
+.desc{
+  text-align:center;
+  font-size:13px;
+  line-height:1.6;
+  color:var(--ink-dim);
+  margin:16px 4px 0;
+}
+
+/* TRUST */
+
+.trust-list{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:9px;
+  margin:18px 2px 0;
+  padding:14px;
+  background:var(--bubble);
+  border-radius:14px;
+  text-align:center;
+}
+
+.trust-item{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  width:100%;
+  font-size:12.5px;
+  line-height:1.45;
+  color:var(--ink);
+  text-align:center;
+}
+
+.trust-item svg{
+  flex-shrink:0;
+}
+
+/* JOIN TEXT */
+
+.join-instruction{
+  text-align:center;
+  font-size:13px;
+  font-weight:600;
+  color:var(--ink);
+  margin:22px 4px 0;
+}
+
+/* BUTTON */
+
+.cta{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  width:100%;
+  margin-top:20px;
+  padding:16px 18px;
+  background:linear-gradient(
+    135deg,
+    var(--tg-blue),
+    var(--tg-blue-dark)
+  );
+  color:#fff;
+  text-decoration:none;
+  border-radius:14px;
+  font-weight:700;
+  font-size:15.5px;
+  text-align:center;
+  border:none;
+  box-shadow:0 8px 20px rgba(42,171,238,.28);
+  transition:
+    transform .12s ease,
+    box-shadow .12s ease;
+}
+
+.cta:active{
+  transform:scale(.98);
+  box-shadow:0 4px 10px rgba(42,171,238,.22);
+}
+
+/* CTA NOTE */
+
+.cta-note{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  text-align:center;
+  font-size:11px;
+  color:var(--ink-faint);
+  margin-top:10px;
+}
+
+/* FALLBACK */
+
+.fallback{
+  display:none;
+  margin-top:10px;
+  text-align:center;
+}
+
+.fallback.show{
+  display:block;
+}
+
+.fallback button{
+  background:none;
+  border:1px solid var(--line);
+  color:var(--ink-dim);
+  font-size:12px;
+  padding:9px 14px;
+  border-radius:8px;
+  font-family:inherit;
+  text-align:center;
+  cursor:pointer;
+}
+
+.fallback button:active{
+  background:var(--bubble);
+}
+
+.fallback .copied{
+  color:var(--brand);
+  font-weight:600;
+}
+
+/* DIVIDER */
+
+.divider{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  margin:26px 0 14px;
+  color:var(--ink-faint);
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.02em;
+  text-align:center;
+}
+
+.divider::before,
+.divider::after{
+  content:"";
+  flex:1;
+  height:1px;
+  background:var(--line);
+}
+
+/* ABOUT */
+
+.about-text{
+  font-size:12.5px;
+  line-height:1.55;
+  color:var(--ink-dim);
+  margin:0 0 12px;
+  text-align:center;
+}
+
+/* FOOTER */
+
+.footer-meta{
+  margin-top:20px;
+  padding-top:14px;
+  border-top:1px solid var(--line);
+  text-align:center;
+  font-size:11.5px;
+  color:var(--ink-faint);
+}
+
+.footer-meta a{
+  color:var(--ink-dim);
+  font-weight:600;
+  text-decoration:underline;
+}
+
+/* DISCLAIMER */
+
+.disclaimer{
+  margin-top:10px;
+  font-size:10px;
+  line-height:1.65;
+  color:var(--ink-faint);
+  text-align:center;
+}
+
+.copyright{
+  margin-top:8px;
+  color:var(--ink-faint);
+  text-align:center;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="page">
+
+  <div class="appbar">
+    
+<svg
+  width="18"
+  height="18"
+  viewBox="0 0 24 24"
+  fill="none"
+  aria-hidden="true"
+>
+  <circle
+    cx="12"
+    cy="12"
+    r="12"
+    fill="#2AABEE"
+  />
+
+  <path
+    d="M17.5 7.2L15.4 17.3c-.16.7-.58.87-1.17.54l-3.24-2.39-1.56 1.5c-.17.17-.32.32-.65.32l.23-3.29 5.99-5.41c.26-.23-.06-.36-.4-.13l-7.4 4.66-3.19-1c-.7-.22-.71-.7.14-1.03l12.47-4.8c.58-.22 1.08.13.9.94z"
+    fill="#fff"
+  />
+</svg>
+
+<span>Official Telegram Channel</span>
+
+  </div>
+
+  <div class="card">
+    
+<!-- PROFILE IMAGE -->
+
+<div class="avatar-wrap">
+
+  <div class="avatar">
+
+    <div class="avatar-inner">
+
+      <img
+        src="https://i.ibb.co/GQ2zFZSC/t-JCk-Qq-Qsd-Xg-DFOPf-Z62-FJ-hv-Us-Q2-Huw-ZEe-OOi-W02-FU3-Ux-Bd-F9jv-INEDrk8z-UQwcyzx-Td8jx-Sa-Yi-TW0-FQ.jpg"
+        alt="ગુજરાતી વેપારી"
+        width="82"
+        height="82"
+        loading="eager"
+        fetchpriority="high"
+        decoding="async"
+      >
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- NAME -->
+
+<div class="name-row">
+
+  <h1>ગુજરાતી વેપારી</h1>
+
+</div>
+
+
+<!-- BADGES -->
+
+<div class="badge-row">
+
+  <span class="badge">
+    ✓ Official Channel
+  </span>
+
+  <span class="badge alt">
+    Free to Join
+  </span>
+
+</div>
+
+
+<!-- DESCRIPTION -->
+
+<p class="desc">
+  Daily stock market sessions — updates, chart reading &amp; trading psychology, explained simply.
+</p>
+
+
+<!-- TRUST -->
+
+<div class="trust-list">
+
+  <div class="trust-item">
+
+    <svg
+      width="15"
+      height="15"
+      viewBox="0 0 24 24"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path
+        d="M4 12l5 5L20 6"
+        stroke="#0B7F58"
+        stroke-width="2.4"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </svg>
+
+    <span>
+      Free · Opens directly in Telegram · Leave anytime
+    </span>
+
+  </div>
+
+</div>
+
+
+<!-- JOIN INSTRUCTION -->
+
+<p class="join-instruction">
+  Tap below to join our official Telegram channel
+</p>
+
+
+<!-- TELEGRAM BUTTON -->
+
+<a
+  class="cta"
+  id="joinBtn"
+  href="https://t.me/+tB2V-i-LSD9mOGRl"
+  rel="noopener"
+>
+
+  <svg
+    width="17"
+    height="17"
+    viewBox="0 0 24 24"
+    fill="none"
+    aria-hidden="true"
+  >
+    <path
+      d="M22 3L2.5 10.5C1.5 10.9 1.5 11.9 2.4 12.2L7 13.7L9 20C9.3 20.8 10.3 21 10.8 20.3L13.3 17L18.3 20.7C19 21.2 19.9 20.8 20.1 20L23 3.9C23.2 3.1 22.7 2.7 22 3Z"
+      fill="#fff"
+    />
+  </svg>
+
+  <span>
+    Join Telegram Channel
+  </span>
+
+</a>
+
+
+<!-- CTA NOTE -->
+
+<div class="cta-note">
+
+  <svg
+    width="11"
+    height="11"
+    viewBox="0 0 24 24"
+    fill="none"
+    aria-hidden="true"
+  >
+    <rect
+      x="5"
+      y="11"
+      width="14"
+      height="9"
+      rx="2"
+      stroke="#9AA1A9"
+      stroke-width="1.8"
+    />
+
+    <path
+      d="M8 11V7a4 4 0 018 0v4"
+      stroke="#9AA1A9"
+      stroke-width="1.8"
+    />
+
+  </svg>
+
+  <span>
+    Direct Telegram link · nothing to download here
+  </span>
+
+</div>
+
+
+<!-- FALLBACK -->
+
+<div
+  class="fallback"
+  id="fallback"
+>
+
+  <button
+    type="button"
+    id="copyBtn"
+  >
+    Button not opening? Tap to copy link
+  </button>
+
+</div>
+
+
+<!-- ABOUT -->
+
+<div class="divider">
+
+  <span>
+    ABOUT THIS CHANNEL
+  </span>
+
+</div>
+
+
+<p class="about-text">
+  Official stock market education channel by ગુજરાતી વેપારી — free to join.
+</p>
+
+
+<!-- ADVERTISER -->
+
+<div class="footer-meta">
+
+  Advertised by
+
+  <a
+    href="https://t.me/+tB2V-i-LSD9mOGRl"
+    rel="noopener"
+  >
+    ADCRAFTAGENCY
+  </a>
+
+</div>
+
+
+<!-- DISCLAIMER -->
+
+<div class="disclaimer">
+
+  Educational content only. Not investment, trading or financial advice.
+  <br>
+
+  No profit or return is promised or implied. Decisions are your own.
+  <br>
+
+  Terms · Privacy · Disclaimer
+
+  <div class="copyright">
+    © 2026 ગુજરાતી વેપારી. All rights reserved.
+  </div>
+
+</div>
+
+  </div>
+
+</div>
+
+<script>
+
+var joinBtn = document.getElementById('joinBtn');
+var fallback = document.getElementById('fallback');
+var copyBtn = document.getElementById('copyBtn');
+
+var TELEGRAM_LINK =
+  'https://t.me/+tB2V-i-LSD9mOGRl';
+
+
+joinBtn.addEventListener('click', function(){
+
+  setTimeout(function(){
+
+    if(document.visibilityState === 'visible'){
+
+      fallback.classList.add('show');
+
     }
 
-    html,
-    body {
-      width: 100%;
-      min-height: 100%;
-      font-family: Arial, Helvetica, sans-serif;
-      background: #f7f9fc;
-      color: #111827;
-    }
+  }, 1200);
 
-    body {
-      overflow-x: hidden;
-    }
+});
 
-    .page {
-      width: 100%;
-      max-width: 600px;
-      margin: 0 auto;
-      padding: 24px 18px 40px;
-    }
 
-    /* LOGO */
-    .logo-wrapper {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      margin-top: 8px;
-      margin-bottom: 18px;
-    }
+copyBtn.addEventListener('click', function(){
 
-    .logo-circle {
-      width: 166px;
-      height: 166px;
-      background: #ffffff;
-      border-radius: 50%;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      box-shadow: 0 7px 25px rgba(0, 0, 0, 0.08);
-      overflow: hidden;
-    }
+  navigator.clipboard
+    .writeText(TELEGRAM_LINK)
 
-    .logo-circle img {
-      width: 125px;
-      height: 125px;
-      object-fit: contain;
-    }
+    .then(function(){
 
-    /* MAIN TITLE */
-    .main-title {
-      text-align: center;
-      font-size: 28px;
-      line-height: 1.2;
-      font-weight: 800;
-      color: #111827;
-      margin-bottom: 10px;
-    }
+      copyBtn.textContent =
+        'Link copied — paste it in your browser';
 
-    .subtitle {
-      text-align: center;
-      color: #1267d9;
-      font-size: 17px;
-      line-height: 1.4;
-      font-weight: 700;
-      margin-bottom: 17px;
-    }
+      copyBtn.classList.add('copied');
 
-    /* RATING */
-    .rating {
-      text-align: center;
-      margin-bottom: 25px;
-    }
+    })
 
-    .stars {
-      color: #f59e0b;
-      font-size: 31px;
-      letter-spacing: 1px;
-      line-height: 1;
-      margin-bottom: 10px;
-    }
+    .catch(function(){
 
-    .review-text {
-      color: #737373;
-      font-size: 15px;
-    }
+      window.location.href = TELEGRAM_LINK;
 
-    /* SEBI BOX */
-    .registered-box {
-      width: 100%;
-      border: 1.5px solid #83d2a1;
-      border-radius: 18px;
-      padding: 18px 12px;
-      text-align: center;
-      background: #f9fffb;
-      margin-bottom: 24px;
-    }
+    });
 
-    .registered-title {
-      color: #19763d;
-      font-size: 16px;
-      font-weight: 800;
-      margin-bottom: 10px;
-    }
+});
 
-    .registered-number {
-      color: #32834d;
-      font-size: 14px;
-      font-weight: 700;
-    }
-
-    /* COUNTDOWN */
-    .countdown {
-      display: table;
-      margin: 0 auto 22px;
-      background: #e9f5ff;
-      color: #1765b5;
-      padding: 17px 27px;
-      border-radius: 35px;
-      font-size: 17px;
-      font-weight: 700;
-    }
-
-    /* TELEGRAM BUTTON */
-    .telegram-btn {
-      width: 100%;
-      min-height: 78px;
-      border: none;
-      border-radius: 19px;
-      background: linear-gradient(135deg, #1478ff, #0758dc);
-      color: white;
-      font-size: 21px;
-      font-weight: 800;
-      cursor: pointer;
-      box-shadow: 0 9px 25px rgba(0, 91, 220, 0.25);
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-decoration: none;
-    }
-
-    .telegram-btn:active {
-      transform: scale(0.98);
-      box-shadow: 0 5px 15px rgba(0, 91, 220, 0.2);
-    }
-
-    .button-note {
-      text-align: center;
-      color: #858585;
-      font-size: 14px;
-      margin-top: 12px;
-      margin-bottom: 29px;
-    }
-
-    /* STATS */
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 30px;
-    }
-
-    .stat-card {
-      background: #ffffff;
-      border-radius: 17px;
-      min-height: 100px;
-      padding: 17px 5px;
-      text-align: center;
-      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-
-    .stat-number {
-      color: #1268dc;
-      font-size: 24px;
-      font-weight: 800;
-      margin-bottom: 8px;
-    }
-
-    .stat-label {
-      color: #666;
-      font-size: 14px;
-    }
-
-    /* FREE CALLS */
-    .calls-title {
-      text-align: center;
-      font-size: 24px;
-      line-height: 1.35;
-      font-weight: 800;
-      margin-bottom: 8px;
-    }
-
-    .blue-text {
-      color: #1268dc;
-    }
-
-    .calls-subtitle {
-      text-align: center;
-      font-size: 18px;
-      font-weight: 800;
-      line-height: 1.4;
-      margin-bottom: 13px;
-    }
-
-    .calls-description {
-      text-align: center;
-      color: #777;
-      font-size: 16px;
-      line-height: 1.5;
-      margin-bottom: 25px;
-    }
-
-    /* LIMITED ACCESS */
-    .limited {
-      width: 100%;
-      padding: 15px 12px;
-      background: #fff2df;
-      border-radius: 20px;
-      color: #dc6715;
-      text-align: center;
-      font-size: 16px;
-      font-weight: 800;
-      margin-bottom: 24px;
-    }
-
-    /* FEATURE CARDS */
-    .features {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .feature-card {
-      width: 100%;
-      min-height: 78px;
-      background: #ffffff;
-      border-radius: 17px;
-      display: flex;
-      align-items: center;
-      padding: 15px 20px;
-      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
-    }
-
-    .feature-icon {
-      width: 43px;
-      min-width: 43px;
-      height: 43px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 27px;
-      margin-right: 13px;
-    }
-
-    .feature-text {
-      font-size: 16px;
-      font-weight: 700;
-      color: #171717;
-      line-height: 1.35;
-    }
-
-    /* DISCLAIMER */
-    .disclaimer {
-      margin-top: 25px;
-      padding: 16px;
-      border-radius: 14px;
-      background: #f0f3f7;
-      color: #777;
-      font-size: 11px;
-      line-height: 1.5;
-      text-align: center;
-    }
-
-    /* MOBILE */
-    @media (max-width: 390px) {
-
-      .page {
-        padding-left: 14px;
-        padding-right: 14px;
-      }
-
-      .logo-circle {
-        width: 150px;
-        height: 150px;
-      }
-
-      .logo-circle img {
-        width: 112px;
-        height: 112px;
-      }
-
-      .main-title {
-        font-size: 25px;
-      }
-
-      .subtitle {
-        font-size: 16px;
-      }
-
-      .stars {
-        font-size: 28px;
-      }
-
-      .telegram-btn {
-        min-height: 70px;
-        font-size: 19px;
-      }
-
-      .stat-number {
-        font-size: 21px;
-      }
-
-      .stat-label {
-        font-size: 13px;
-      }
-
-      .calls-title {
-        font-size: 22px;
-      }
-
-      .calls-subtitle {
-        font-size: 17px;
-      }
-    }
-  </style>
+</script>
 <!-- Meta Pixel Code -->
 <script>
 !function(f,b,e,v,n,t,s)
@@ -351,244 +698,12 @@ n.queue=[];t=b.createElement(e);t.async=!0;
 t.src=v;s=b.getElementsByTagName(e)[0];
 s.parentNode.insertBefore(t,s)}(window, document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '947817484608512');
+fbq('init', '976199595076214');
 fbq('track', 'PageView');
 </script>
 <noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=947817484608512&ev=PageView&noscript=1"
+src="https://www.facebook.com/tr?id=976199595076214&ev=PageView&noscript=1"
 /></noscript>
 <!-- End Meta Pixel Code -->
-</head>
-
-<body>
-
-  <main class="page">
-
-    <!-- LOGO -->
-    <div class="logo-wrapper">
-      <div class="logo-circle">
-        <img src="logo.png" alt="Gujrati Trader Logo">
-      </div>
-    </div>
-
-
-    <!-- TITLE -->
-    <h1 class="main-title">
-      Gujrati વેપારી (સેલી નોંધણી)
-    </h1>
-
-    <div class="subtitle">
-      🏆 Gujarat’s No.1 Stock Market Channel
-    </div>
-
-
-    <!-- RATING -->
-    <div class="rating">
-      <div class="stars">
-        ★★★★★
-      </div>
-
-      <div class="review-text">
-        4.9/5 (2340 Reviews)
-      </div>
-    </div>
-
-
-    <!-- SEBI REGISTERED -->
-    <div class="registered-box">
-
-      <div class="registered-title">
-        🛡️ We are SEBI REGISTERED
-      </div>
-
-      <div class="registered-number">
-        RA – RAVI GUPTA | INH000012184
-      </div>
-
-    </div>
-
-
-    <!-- COUNTDOWN -->
-    <div class="countdown" id="countdown">
-      Telegram opening in 30s...
-    </div>
-
-
-    <!-- TELEGRAM BUTTON -->
-    <a
-      href="https://t.me/+tB2V-i-LSD9mOGRl"
-      class="telegram-btn"
-      id="telegramButton"
-    >
-      Join Free Telegram Channel →
-    </a>
-
-    <div class="button-note">
-      Tap the button to open Telegram instantly
-    </div>
-
-
-    <!-- STATS -->
-    <section class="stats">
-
-      <div class="stat-card">
-        <div class="stat-number">
-          34,247
-        </div>
-        <div class="stat-label">
-          Subscribers
-        </div>
-      </div>
-
-      <div class="stat-card">
-        <div class="stat-number">
-          5+
-        </div>
-        <div class="stat-label">
-          Years
-        </div>
-      </div>
-
-      <div class="stat-card">
-        <div class="stat-number">
-          95%
-        </div>
-        <div class="stat-label">
-          Accuracy
-        </div>
-      </div>
-
-    </section>
-
-
-    <!-- DAILY CALLS -->
-    <section>
-
-      <h2 class="calls-title">
-        Get <span class="blue-text">FREE</span> Daily Calls
-      </h2>
-
-      <div class="calls-subtitle">
-        for NIFTY, BANKNIFTY & SENSEX
-      </div>
-
-      <div class="calls-description">
-        Join thousands of traders getting daily market analysis
-      </div>
-
-
-      <!-- LIMITED -->
-      <div class="limited">
-        🔥 Limited FREE Access Available
-      </div>
-
-
-      <!-- FEATURES -->
-      <div class="features">
-
-        <div class="feature-card">
-          <div class="feature-icon">
-            📊
-          </div>
-
-          <div class="feature-text">
-            Daily Nifty & BankNifty Levels
-          </div>
-        </div>
-
-
-        <div class="feature-card">
-          <div class="feature-icon">
-            📈
-          </div>
-
-          <div class="feature-text">
-            Daily Market Analysis
-          </div>
-        </div>
-
-
-        <div class="feature-card">
-          <div class="feature-icon">
-            🎯
-          </div>
-
-          <div class="feature-text">
-            Important Support & Resistance Levels
-          </div>
-        </div>
-
-
-        <div class="feature-card">
-          <div class="feature-icon">
-            ⚡
-          </div>
-
-          <div class="feature-text">
-            Fast Market Updates
-          </div>
-        </div>
-
-      </div>
-
-
-      <!-- DISCLAIMER -->
-      <div class="disclaimer">
-        Disclaimer: Market investments are subject to market risks.
-        Please do your own research before making any investment decision.
-      </div>
-
-    </section>
-
-  </main>
-
-
-  <script>
-
-    /*
-      TELEGRAM LINK
-      ----------------------------------
-      Replace this URL with your actual
-      Telegram channel link.
-    */
-
-    const telegramURL = "https://t.me/+tB2V-i-LSD9mOGRl";
-
-    const button = document.getElementById("telegramButton");
-    const countdown = document.getElementById("countdown");
-
-    button.href = telegramURL;
-
-
-    /*
-      COUNTDOWN
-      ----------------------------------
-      This does NOT automatically open Telegram.
-      User must tap the button.
-    */
-
-    let seconds = 30;
-
-    const timer = setInterval(function () {
-
-      seconds--;
-
-      if (seconds > 0) {
-
-        countdown.textContent =
-          "Telegram opening in " + seconds + "s...";
-
-      } else {
-
-        countdown.textContent =
-          "Ready to join Telegram →";
-
-        clearInterval(timer);
-      }
-
-    }, 1000);
-
-  </script>
-
 </body>
 </html>
